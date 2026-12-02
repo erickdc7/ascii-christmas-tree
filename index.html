@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title lang="en">Merry Christmas</title>
+  <meta name="description" content="Árbol de Navidad 3D renderizado en caracteres ASCII que se construye pieza a pieza, hecho con HTML, CSS y JavaScript.">
+  <meta name="theme-color" content="#000000">
+
+  <!-- preview when the link is shared (WhatsApp, Facebook, Telegram, X...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://erickdc7.github.io/ascii-christmas-tree/">
+  <meta property="og:title" content="Merry Christmas">
+  <meta property="og:description" content="Un árbol de Navidad en 3D hecho con caracteres ASCII que se arma pieza a pieza mientras cae la nieve. Haz clic en el árbol para abrir la tarjeta.">
+  <meta property="og:image" content="https://erickdc7.github.io/ascii-christmas-tree/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Árbol de Navidad dibujado con caracteres ASCII de colores, con estrella, esferas, regalos y nieve sobre fondo negro.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Santa hat icon (transparent background); iOS home screen gets it on black -->
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="ascii" role="img" aria-label="Animación en arte ASCII de un árbol de Navidad en 3D que gira mientras cae la nieve. Al hacer clic en el árbol se abre una tarjeta de Navidad."></canvas>
+  <canvas id="glow" aria-hidden="true"></canvas>
+
+  <!-- keyboard access to the card (the tree itself is only clickable) -->
+  <button id="open-card" type="button">[ abrir tarjeta de Navidad ]</button>
+
+  <dialog id="card" aria-labelledby="card-title" aria-describedby="card-text">
+    <div class="card" tabindex="-1" autofocus>
+      <!-- plain text for screen readers; the ASCII drawing below is decorative -->
+      <div class="sr-only">
+        <h2 id="card-title">¡Feliz Navidad!</h2>
+        <div id="card-text"></div>
+      </div>
+      <pre class="card-art" aria-hidden="true"></pre>
+      <button class="card-x" type="button" aria-label="Cerrar la tarjeta">[x]</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">Activa JavaScript para ver la animación.</p></noscript>
+
+  <script src="js/scene.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
