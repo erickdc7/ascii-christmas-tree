@@ -2,6 +2,10 @@
 
 Árbol de Navidad en 3D dibujado con caracteres ASCII que se construye pieza a pieza mientras cae la nieve. Hecho solo con HTML, CSS y JavaScript, sin dependencias ni paso de compilación.
 
+**[Ver en vivo →](https://erickdc7.github.io/ascii-christmas-tree/)**
+
+[![Árbol de Navidad dibujado con caracteres ASCII de colores, con estrella, esferas, regalos y nieve sobre fondo negro](assets/img/preview.jpg)](https://erickdc7.github.io/ascii-christmas-tree/)
+
 ## Cómo se ve la animación
 
 1. Empieza a nevar sobre un fondo negro.
