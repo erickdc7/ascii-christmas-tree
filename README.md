@@ -59,22 +59,28 @@ También funciona abriendo `index.html` directamente en el navegador, porque los
 
 ### Vista previa al compartir el enlace
 
-`index.html` trae etiquetas Open Graph, así que al pegar el enlace en WhatsApp, Facebook, Telegram o X aparece la imagen `preview.jpg` (1200 × 630, el árbol terminado) con el título **Merry Christmas** (el mismo de la pestaña) y una descripción. Esas etiquetas usan direcciones completas que apuntan a `https://erickdc7.github.io/ascii-christmas-tree/`; si cambia el usuario o el nombre del repositorio, actualiza `og:url` y `og:image`.
+`index.html` trae etiquetas Open Graph, así que al pegar el enlace en WhatsApp, Facebook, Telegram o X aparece la imagen `assets/img/preview.jpg` (1200 × 630, el árbol terminado) con el título **Merry Christmas** (el mismo de la pestaña) y una descripción. Esas etiquetas usan direcciones completas que apuntan a `https://erickdc7.github.io/ascii-christmas-tree/`; si cambia el usuario o el nombre del repositorio, actualiza `og:url` y `og:image`.
 
 Algunas apps guardan la vista previa en caché: si cambias la imagen, puede tardar en verse la nueva.
 
 ## Cómo funciona
 
 ```
-index.html
-preview.jpg        imagen para la vista previa al compartir el enlace
-favicon.png        ícono de la pestaña: gorro de Santa con fondo transparente (64 × 64)
-apple-touch-icon.png  el mismo gorro sobre negro, para la pantalla de inicio del iPhone
-css/style.css      fondo, capa de brillo y tarjeta
-js/scene.js        construye la nube de puntos 3D y la línea de tiempo
-js/renderer.js     proyecta los puntos a una cuadrícula de caracteres y la pinta
-js/card.js         tarjeta de Navidad en ASCII (se abre al hacer clic en el árbol)
-js/main.js         bucle de animación, tamaño de pantalla y clic en el árbol
+index.html                    la página (punto de entrada)
+README.md
+.nojekyll                     GitHub Pages sirve los archivos tal cual, sin Jekyll
+assets/
+  css/
+    style.css                 fondo, capa de brillo y tarjeta
+  js/                         se cargan en este orden, sin módulos ni compilación
+    scene.js                  construye la nube de puntos 3D y la línea de tiempo
+    renderer.js               proyecta los puntos a una cuadrícula de caracteres y la pinta
+    card.js                   tarjeta de Navidad en ASCII (se abre al hacer clic en el árbol)
+    main.js                   bucle de animación, tamaño de pantalla y clic en el árbol
+  img/
+    favicon.png               ícono de la pestaña: gorro de Santa con fondo transparente (64 × 64)
+    apple-touch-icon.png      el mismo gorro sobre negro, para la pantalla de inicio del iPhone
+    preview.jpg               imagen para la vista previa al compartir el enlace (1200 × 630)
 ```
 
 - **Escena (`scene.js`)**: cada objeto es una nube de puntos con posición, normal, color y grupo de animación. El árbol son 8 pisos en forma de cono con ~560 "matas" de follaje encima; también hay tronco, estrella facetada, guirnalda tubular en espiral, ~116 esferas y campanas, cinco cajas de regalo con listón y moño, y un disco de nieve con relieve.
